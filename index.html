@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Layer 1 & Layer 2 Networking Devices Learning Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Interactive learning portal for Physical Layer (Layer 1) and Data Link Layer (Layer 2) networking devices, cables, and components."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-title">
+      <div class="logo-mark">L1/L2</div>
+      <div class="logo-text">
+        <span class="logo-main">Networking Devices Academy</span>
+        <span class="logo-sub">Physical & Data Link Layer Portal</span>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="#hero">Home</a>
+      <a href="#layer-overview">Layers</a>
+      <a href="#layer1-devices">Layer 1 Devices</a>
+      <a href="#layer2-devices">Layer 2 Devices</a>
+      <a href="#cisco-devices">Cisco Devices</a>
+      <a href="#cables-connectors">Cables & Connectors</a>
+      <a href="#comparisons">Comparisons</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / SEARCH / QUICK NAV -->
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <h1>Layer 1 & Layer 2 Networking Devices Learning Portal</h1>
+        <p class="hero-subtitle">
+          Explore real-world physical and data link layer devices, components, cables, and how they work in modern networks.
+        </p>
+        <p class="hero-intro">
+          This interactive portal is designed for students, networking beginners, CCNA learners, and lab builders who want to understand the actual hardware behind networks — from hubs and switches to NICs, patch panels, and fiber.
+        </p>
+
+        <div class="hero-search-area">
+          <label for="deviceSearch" class="search-label">Search devices by name</label>
+          <div class="search-bar">
+            <input
+              type="text"
+              id="deviceSearch"
+              placeholder="Search for hub, switch, modem, NIC, fiber, etc."
+            />
+            <button id="searchClearBtn" type="button">Clear</button>
+          </div>
+          <div class="quick-filters">
+            <button class="pill-filter" data-layer-filter="all">All Devices</button>
+            <button class="pill-filter" data-layer-filter="Layer 1">Physical Layer</button>
+            <button class="pill-filter" data-layer-filter="Layer 2">Data Link Layer</button>
+            <button class="pill-filter" data-category-filter="cable">Cables</button>
+            <button class="pill-filter" data-category-filter="cisco">Cisco Devices</button>
+            <button class="pill-filter" data-scroll="#comparisons">Comparisons</button>
+            <button class="pill-filter" data-scroll="#glossary">Glossary</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="rack-illustration">
+          <div class="rack-row rack-row-core">
+            <span class="rack-label">Layer 3 / Core (Routers)</span>
+            <div class="rack-unit"></div>
+          </div>
+          <div class="rack-row rack-row-l2">
+            <span class="rack-label">Layer 2 / Switching</span>
+            <div class="rack-unit switch-unit">
+              <span class="led led-green"></span>
+              <span class="led led-green"></span>
+              <span class="led led-amber"></span>
+              <div class="port-row"></div>
+            </div>
+          </div>
+          <div class="rack-row rack-row-l1">
+            <span class="rack-label">Layer 1 / Physical</span>
+            <div class="rack-unit cable-unit">
+              <div class="cable-line cable-1"></div>
+              <div class="cable-line cable-2"></div>
+              <div class="cable-line cable-3"></div>
+            </div>
+          </div>
+        </div>
+        <p class="rack-caption">Visualizing where Layer 1 and Layer 2 live in a real network rack.</p>
+      </div>
+    </section>
+
+    <!-- LAYER CLASSIFICATION -->
+    <section id="layer-overview" class="section">
+      <div class="section-header">
+        <h2>Understanding OSI Layer 1 and Layer 2</h2>
+        <p>
+          Before diving into the devices, understand what the Physical Layer (Layer 1) and Data Link Layer (Layer 2) actually do in the OSI model.
+        </p>
+      </div>
+
+      <div class="layer-grid">
+        <article class="layer-card layer1">
+          <h3>Physical Layer (Layer 1)</h3>
+          <p class="layer-tag">Raw bits, signals, media</p>
+          <ul>
+            <li>Transmits raw bits as electrical, optical, or radio signals.</li>
+            <li>Defines cables, connectors, pinouts, voltages, wavelengths, and physical topology.</li>
+            <li>No concept of addresses, frames, or packets — only signals and timing.</li>
+          </ul>
+          <p class="layer-devices">
+            Typical Layer 1 devices & media:
+            <span>Hubs</span>, <span>Repeaters</span>, <span>Transceivers</span>,
+            <span>Patch panels</span>, <span>Copper & fiber cables</span>, <span>Connectors</span>,
+            <span>Media converters</span>, <span>CSU/DSU</span>.
+          </p>
+        </article>
+
+        <article class="layer-card layer2">
+          <h3>Data Link Layer (Layer 2)</h3>
+          <p class="layer-tag">Frames, MAC addresses, local delivery</p>
+          <ul>
+            <li>Packages bits into frames with headers, trailers, and error detection (like CRC).</li>
+            <li>Uses MAC addresses to decide where to send frames on a local network.</li>
+            <li>Controls access to the medium and manages collision/broadcast domains.</li>
+          </ul>
+          <p class="layer-devices">
+            Typical Layer 2 devices:
+            <span>Switches</span>, <span>Bridges</span>, <span>NICs</span>,
+            <span>Wireless access points (data link side)</span>, <span>Layer 2 Cisco switches</span>.
+          </p>
+        </article>
+
+        <div class="osi-diagram">
+          <h3>Where Layers 1 and 2 Fit</h3>
+          <div class="osi-stack">
+            <div class="osi-layer">7. Application</div>
+            <div class="osi-layer">6. Presentation</div>
+            <div class="osi-layer">5. Session</div>
+            <div class="osi-layer">4. Transport</div>
+            <div class="osi-layer">3. Network (Routers)</div>
+            <div class="osi-layer highlight-l2">2. Data Link (Switches, NICs)</div>
+            <div class="osi-layer highlight-l1">1. Physical (Cables, Hubs)</div>
+          </div>
+          <p class="osi-note">
+            This portal focuses on the bottom two layers where real hardware, cables, and switching chips live.
+          </p>
+        </div>
+      </div>
+
+      <div class="layer-tab-bar">
+        <button class="layer-tab active" data-target="#layer1-devices">Explore Layer 1 Devices</button>
+        <button class="layer-tab" data-target="#layer2-devices">Explore Layer 2 Devices</button>
+      </div>
+    </section>
+
+    <!-- DEVICE EXPLORER FILTER BAR -->
+    <section class="section device-explorer">
+      <div class="section-header">
+        <h2>Interactive Device Explorer</h2>
+        <p>Filter by layer, category, or quickly scan cards. Click any device card to see detailed information in a learning panel.</p>
+      </div>
+      <div class="device-filters">
+        <div class="filter-group">
+          <label>Layer Filter</label>
+          <select id="layerSelect">
+            <option value="all">All Layers</option>
+            <option value="Layer 1">Layer 1 - Physical</option>
+            <option value="Layer 2">Layer 2 - Data Link</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Category Filter</label>
+          <select id="categorySelect">
+            <option value="all">All Categories</option>
+            <option value="core">Core devices</option>
+            <option value="cable">Cables & media</option>
+            <option value="connector">Connectors</option>
+            <option value="cisco">Cisco switches</option>
+            <option value="wireless">Wireless</option>
+            <option value="interface">Interface / NIC</option>
+            <option value="infra">Infra / rack</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Quick View</label>
+          <button class="chip-btn" data-layer-filter="Layer 1">Only Layer 1</button>
+          <button class="chip-btn" data-layer-filter="Layer 2">Only Layer 2</button>
+          <button class="chip-btn" data-reset="true">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYER 1 DEVICES -->
+    <section id="layer1-devices" class="section">
+      <div class="section-header">
+        <h2>Physical Layer (Layer 1) Devices & Media</h2>
+        <p>Explore classic and modern Layer 1 devices that work with raw signals, cables, and connectors.</p>
+      </div>
+      <div id="layer1DeviceGrid" class="card-grid"></div>
+    </section>
+
+    <!-- LAYER 2 DEVICES -->
+    <section id="layer2-devices" class="section section-alt">
+      <div class="section-header">
+        <h2>Data Link Layer (Layer 2) Devices</h2>
+        <p>Devices that understand MAC addresses and frames, and make intelligent forwarding decisions.</p>
+      </div>
+      <div id="layer2DeviceGrid" class="card-grid"></div>
+    </section>
+
+    <!-- CISCO DEVICES SECTION -->
+    <section id="cisco-devices" class="section">
+      <div class="section-header">
+        <h2>Cisco Switching and Layer 2 Devices</h2>
+        <p>
+          Cisco is a major vendor of enterprise switching gear. This section introduces common Cisco Layer 2 switch categories
+          and where they fit in real networks.
+        </p>
+      </div>
+      <div id="ciscoDeviceGrid" class="card-grid"></div>
+      <p class="disclaimer">
+        Cisco product names and categories are used here purely for educational purposes. This site is not affiliated with Cisco.
+      </p>
+    </section>
+
+    <!-- CABLES & CONNECTORS -->
+    <section id="cables-connectors" class="section section-alt">
+      <div class="section-header">
+        <h2>Cables & Connectors</h+      <p>
+          The Physical Layer is all about the medium. Learn the differences between copper, fiber, and various connectors used
+          in real networks.
+        </p>
+      </div>
+
+      <div id="cableGrid" class="card-grid"></div>
+
+      <div class="comparison-slices">
+        <article class="slice-card">
+          <h3>Copper vs Fiber</h3>
+          <ul>
+            <li><strong>Copper</strong>: Uses electrical signals over twisted pairs; common for short to medium distances.</li>
+            <li><strong>Fiber</strong>: Uses light pulses; ideal for long distances, high bandwidth, and EMI-sensitive areas.</li>
+            <li>Copper is cheaper and easier to terminate; fiber is faster and more secure but more delicate.</li>
+          </ul>
+        </article>
+        <article class="slice-card">
+          <h3>Straight‑through vs Crossover</h3>
+          <ul>
+            <li><strong>Straight‑through</strong>: Same pinout on both ends; used from device to switch (end device to infrastructure).</li>
+            <li><strong>Crossover</strong>: Transmit/receive pairs crossed; historically used to connect similar devices directly.</li>
+            <li>Modern switches support auto‑MDI/MDIX, reducing the need for dedicated crossover cables.</li>
+          </ul>
+        </article>
+        <article class="slice-card">
+          <h3>Cat5e vs Cat6 vs Cat6a</h3>
+          <ul>
+            <li><strong>Cat5e</strong>: Up to 1 Gbps at 100 m; common in older installs.</li>
+            <li><strong>Cat6</strong>: Better shielding and twists; supports 10 Gbps at shorter distances.</li>
+            <li><strong>Cat6a</strong>: Designed for 10 Gbps up to 100 m; thicker and less flexible but more future‑proof.</li>
+          </ul>
+        </article>
+        <article class="slice-card">
+          <h3>RJ45 vs Fiber Connectors</h3>
+          <ul>
+            <li><strong>RJ45</strong>: Plastic 8‑position modular connector for copper Ethernet.</li>
+            <li><strong>SC/LC/ST</strong>: Common fiber connectors; use ceramic ferrules to align glass cores.</li>
+            <li>RJ45 clicks into copper ports; fiber connectors plug into SFP/SFP+ or dedicated fiber ports.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEVICE COMPONENTS EXPLANATION -->
+    <section id="device-components" class="section">
+      <div class="section-header">
+        <h2>Device Components: Inside Real Hardware</h2>
+        <p>Look inside common devices to understand the parts you see on the chassis and PCBs.</p>
+      </div>
+
+      <div class="component-layout">
+        <article class="component-card">
+          <h3>Switch Components</h3>
+          <div class="component-diagram switch-diagram">
+            <div class="comp-row">
+              <span class="comp-label">Ports</span>
+              <div class="comp-visual comp-ports"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">LEDs</span>
+              <div class="comp-visual comp-leds"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">ASIC / Switching Chip</span>
+              <div class="comp-visual comp-asic"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">Uplink / SFP</span>
+              <div class="comp-visual comp-sfp"></div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Ports</strong>: RJ45 or SFP interfaces where end devices and uplinks connect.</li>
+            <li><strong>LEDs</strong>: Indicate link status, speed, and activity per port.</li>
+            <li><strong>ASIC</strong>: High‑speed chip that forwards frames based on MAC tables.</li>
+            <li><strong>Console/Management</strong>: Out‑of‑band port for configuration (CLI).</li>
+            <li><strong>Power & cooling</strong>: PSUs and fans keep the switch stable under load.</li>
+          </ul>
+        </article>
+
+        <article class="component-card">
+          <h3>Modem Components</h3>
+          <div class="component-diagram modem-diagram">
+            <div class="comp-row">
+              <span class="comp-label">WAN Port</span>
+              <div class="comp-visual comp-wan"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">LAN Port(s)</span>
+              <div class="comp-visual comp-lan"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">Signal Processing</span>
+              <div class="comp-visual comp-dsp"></div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>WAN Port</strong>: Connects to ISP line (DSL, cable, fiber ONT, etc.).</li>
+            <li><strong>LAN Ports</strong>: Ethernet interfaces towards the local network or router.</li>
+            <li><strong>Signal Processing</strong>: Converts between analog line signals and digital data.</li>
+            <li><strong>LEDs</strong>: Show online status, link, and activity.</li>
+          </ul>
+        </article>
+
+        <article class="component-card">
+          <h3>NIC (Network Interface Card)</h3>
+          <div class="component-diagram nic-diagram">
+            <div class="comp-row">
+              <span class="comp-label">Connector</span>
+              <div class="comp-visual comp-rj45"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">MAC / PHY Chip</span>
+              <div class="comp-visual comp-macphy"></div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Connector</strong>: RJ45, SFP cage, or wireless antennas for physical media.</li>
+            <li><strong>MAC / PHY</strong>: Implements Layer 2 framing and Layer 1 signal functions on the card.</li>
+            <li><strong>MAC Address</strong>: Burned‑in identifier used by switches to forward frames.</li>
+            <li><strong>LEDs</strong>: Show link speed and activity from the host device.</li>
+          </ul>
+        </article>
+
+        <article class="component-card">
+          <h3>Patch Panel</h3>
+          <div class="component-diagram panel-diagram">
+            <div class="comp-row">
+              <span class="comp-label">Front Ports</span>
+              <div class="comp-visual comp-frontports"></div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">Rear Termination</span>
+              <div class="comp-visual comp-rear"></div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Front Ports</strong>: RJ45 jacks labeled by room or desk.</li>
+            <li><strong>Rear Termination</strong>: Punch‑down blocks where horizontal cabling is terminated.</li>
+            <li><strong>Labeling</strong>: Clear identification of where each port runs.</li>
+            <li><strong>Function</strong>: Organizes Layer 1 cabling; no intelligence or frames.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW DEVICES WORK -->
+    <section id="how-devices-work" class="section section-alt">
+      <div class="section-header">
+        <h2>How These Devices Work in Practice</h2>
+        <p>Follow simplified flows to see how hubs, switches, bridges, modems, repeaters, NICs, and fiber links behave.</p>
+      </div>
+
+      <div class="flow-grid">
+        <article class="flow-card">
+          <h3>How a Hub Works (Layer 1)</h3>
+          <ol class="step-list">
+            <li>One device sends bits onto the shared electrical medium.</li>
+            <li>The hub regenerates and repeats the signal out of <strong>all</strong> other ports.</li>
+            <li>Every connected device sees the signal, even if it’s not the intended destination.</li>
+            <li>Collisions can occur when two devices transmit at the same time.</li>
+            <li>Hub never reads MAC addresses or frames — only raw signals.</li>
+          </ol>
+          <div class="signal-line">
+            <div class="signal-dot"></div>
+          </div>
+        </article>
+
+        <article class="flow-card">
+          <h3>How a Switch Learns MAC Addresses (Layer 2)</h3>
+          <ol class="step-list">
+            <li>A frame arrives on port 3 with source MAC <code>AA:AA:AA:AA:AA:AA</code>.</li>
+            <li>The switch records “MAC AA:AA... reachable via port 3” in its MAC table.</li>
+            <li>Next time a frame is destined to MAC AA:AA..., it forwards <strong>only</strong> to port 3.</li>
+            <li>Unknown destinations are flooded to all ports (except the source port).</li>
+            <li>This reduces collisions and improves efficiency compared with a hub.</li>
+          </ol>
+          <div class="mac-table-visual">
+            <div class="mac-row header">
+              <span>MAC Address</span><span>Port</span>
+            </div>
+            <div class="mac-row">
+              <span>AA:AA:AA:AA:AA:AA</span><span>3</span>
+            </div>
+            <div class="mac-row">
+              <span>BB:BB:BB:BB:BB:BB</span><span>5</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flow-card">
+          <h3>How a Bridge Divides Collision Domains</h3>
+          <ol class="step-list">
+            <li>Two hubs or segments are connected by a bridge.</li>
+            <li>The bridge learns which MAC addresses live on each side.</li>
+            <li>Local traffic stays within its segment; only necessary frames cross the bridge.</li>
+            <li>This reduces collisions and traffic on each side.</li>
+          </ol>
+        </article>
+
+        <article class="flow-card">
+          <h3>How a Modem Converts Signals</h3>
+          <ol class="step-list">
+            <li>Router sends digital Ethernet frames to the modem.</li>
+            <li>The modem modulates digital data into analog (for copper/DSL/cable) or line‑coded signals.</li>
+            <li>On the ISP side, equipment demodulates it back into digital data.</li>
+            <li>In the reverse direction, ISP sends signals that the modem demodulates into Ethernet frames.</li>
+          </ol>
+        </article>
+
+        <article class="flow-card">
+          <h3>How a Repeater Regenerates Signal</h3>
+          <ol class="step-list">
+            <li>Weak or noisy signal reaches the repeater.</li>
+            <li>The repeater amplifies and cleans the signal shape.</li>
+            <li>It sends out a stronger, “good” copy of the original bits.</li>
+            <li>Still no frames or MAC awareness — only signal regeneration.</li>
+          </ol>
+        </article>
+
+        <article class="flow-card">
+          <h3>How a NIC Connects a Host</h3>
+          <ol class="step-list">
+            <li>Operating system hands a frame to the NIC.</li>
+            <li>NIC adds preamble, converts bits to electrical or optical signals.</li>
+            <li>Signals travel over cable or radio to a switch or AP.</li>
+            <li>On receive, NIC checks the destination MAC and CRC; passes valid frames to the OS.</li>
+          </ol>
+        </article>
+
+        <article class="flow-card">
+          <h3>Fiber vs Copper Signaling</h3>
+          <ol class="step-list">
+            <li><strong>Copper</strong>: Voltage changes represent bits; more affected by interference.</li>
+            <li><strong>Fiber</strong>: Light pulses represent bits; very low loss over long distances.</li>
+            <li>Both are still Layer 1 media — they just use different physics.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPARISON SECTION -->
+    <section id="comparisons" class="section">
+      <div class="section-header">
+        <h2>Comparisons: Don&apos;t Confuse These Devices</h2>
+        <p>Use the cards and interactive selector to see how similar‑looking devices actually differ.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <article class="compare-card">
+          <h3>Hub vs Switch</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Hub</th>
+                <th>Switch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Layer</td>
+                <td>Layer 1</td>
+                <td>Layer 2</td>
+              </tr>
+              <tr>
+                <td>Intelligence</td>
+                <td>Repeats bits blindly</td>
+                <td>Forwards frames based on MAC table</td>
+              </tr>
+              <tr>
+                <td>Traffic Handling</td>
+                <td>Broadcasts to all ports</td>
+                <td>Unicast to specific port, floods unknowns</td>
+              </tr>
+              <tr>
+                <td>Collisions</td>
+                <td>Shared collision domain</td>
+                <td>Each port is its own collision domain</td>
+              </tr>
+              <tr>
+                <td>Modern Use</td>
+                <td>Legacy / labs only</td>
+                <td>Standard for modern Ethernet</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="compare-card">
+          <h3>Switch vs Bridge</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Bridge</th>
+                <th>Switch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Layer</td>
+                <td>Layer 2</td>
+                <td>Layer 2 (often with L3 features)</td>
+              </tr>
+              <tr>
+                <td>Ports</td>
+                <td>Few ports (2–4)</td>
+                <td>Many ports (8–48+)</td>
+              </tr>
+              <tr>
+                <td>Implementation</td>
+                <td>Software‑based, slower</td>
+                <td>ASIC‑based, fast</td>
+              </tr>
+              <tr>
+                <td>Use</td>
+                <td>Legacy segmentation</td>
+                <td>Modern access and distribution switches</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="compare-card">
+          <h3>Modem vs Router</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Modem</th>
+                <th>Router</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Main Job</td>
+                <td>Convert ISP line signals</td>
+                <td>Route IP packets between networks</td>
+              </tr>
+              <tr>
+                <td>Layer Focus</td>
+                <td>Mostly Layer 1/2</td>
+                <td>Layer 3</td>
+              </tr>
+              <tr>
+                <td>Local Network</td>
+                <td>Usually none; just passes connection</td>
+                <td>Provides LAN, NAT, firewall, DHCP</td>
+              </tr>
+              <tr>
+                <td>Form Factor</td>
+                <td>Standalone or combined with router</td>
+                <td>Standalone router or integrated gateway</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="compare-card">
+          <h3>Repeater vs Hub</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Repeater</th>
+                <th>Hub</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Purpose</td>
+                <td>Extend a single link</td>
+                <td>Fan‑out one segment to many ports</td>
+              </tr>
+              <tr>
+                <td>Ports</td>
+                <td>Typically 2</td>
+                <td>Many</td>
+              </tr>
+              <tr>
+                <td>Awareness</td>
+                <td>Signal only</td>
+                <td>Signal only</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="compare-card">
+          <h3>UTP vs Fiber</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>UTP Copper</th>
+                <th>Fiber Optic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Medium</td>
+                <td>Twisted copper pairs</td>
+                <td>Glass or plastic core</td>
+              </tr>
+              <tr>
+                <td>Distance</td>
+                <td>Up to 100 m for Ethernet</td>
+                <td>Up to several km+ depending on type</td>
+              </tr>
+              <tr>
+                <td>EMI Resistance</td>
+                <td>Moderate; may need shielding</td>
+                <td>Excellent; immune to EMI</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="compare-card">
+          <h3>Managed vs Unmanaged Switch</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Unmanaged</th>
+                <th>Managed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Configuration</td>
+                <td>Plug‑and‑play</td>
+                <td>CLI/Web/UI for settings</td>
+              </tr>
+              <tr>
+                <td>VLANs</td>
+                <td>Not supported</td>
+                <td>Supported (802.1Q)</td>
+              </tr>
+              <tr>
+                <td>Monitoring</td>
+                <td>Minimal</td>
+                <td>SNMP, logs, statistics</td>
+              </tr>
+              <tr>
+                <td>Use Case</td>
+                <td>Small/home networks</td>
+                <td>Enterprise, campus, data center</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="compare-card">
+          <h3>Layer 1 vs Layer 2 Devices</h3>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Layer 1</th>
+                <th>Layer 2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Data Unit</td>
+                <td>Bits / signals</td>
+                <td>Frames</td>
+              </tr>
+              <tr>
+                <td>Addressing</td>
+                <td>None</td>
+                <td>MAC addresses</td>
+              </tr>
+              <tr>
+                <td>Examples</td>
+                <td>Hubs, repeaters, cables</td>
+                <td>Switches, bridges, NICs</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div class="interactive-compare">
+        <h3>Interactive Device Comparison</h3>
+        <p>Select two devices to compare key attributes side‑by‑side.</p>
+        <div class="compare-form">
+          <select id="compareA"></select>
+          <select id="compareB"></select>
+          <button id="runCompareBtn" type="button">Compare</button>
+        </div>
+        <div id="compareResult" class="compare-result"></div>
+      </div>
+    </section>
+
+    <!-- REAL-WORLD LAB SETUP -->
+    <section id="lab-setup" class="section section-alt">
+      <div class="section-header">
+        <h2>Real‑World Network Lab Setup</h2>
+        <p>See how Layer 1 and Layer 2 devices come together in a simple lab or small office topology.</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="lab-diagram">
+          <div class="lab-row">
+            <div class="lab-node lab-router">
+              <span class="lab-title">Router</span>
+              <span class="lab-layer">L3 (for context)</span>
+            </div>
+            <div class="lab-link">Ethernet / WAN</div>
+            <div class="lab-node lab-modem">
+              <span class="lab-title">Modem/ONT</span>
+              <span class="lab-layer">L1/L2 edge</span>
+            </div>
+            <div class="lab-link">ISP</div>
+          </div>
+
+          <div class="lab-row">
+            <div class="lab-node lab-switch">
+              <span class="lab-title">Access Switch</span>
+              <span class="lab-layer">Layer 2</span>
+            </div>
+            <div class="lab-link">Patch cables</div>
+            <div class="lab-node lab-panel">
+              <span class="lab-title">Patch Panel</span>
+              <span class="lab-layer">Layer 1</span>
+            </div>
+            <div class="lab-link">In‑wall UTP</div>
+            <div class="lab-node lab-endpoint">
+              <span class="lab-title">PC / NIC</span>
+              <span class="lab-layer">NIC (L2)</span>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <div class="lab-node lab-ap">
+              <span class="lab-title">Wireless AP</span>
+              <span class="lab-layer">L2 (wireless)</span>
+            </div>
+            <div class="lab-link">PoE / UTP</div>
+            <div class="lab-node lab-rack">
+              <span class="lab-title">Rack</span>
+              <span class="lab-layer">Switch + Panel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-explainer">
+          <ul>
+            <li><strong>Patch panel</strong> organizes horizontal cabling (Layer 1 only).</li>
+            <li><strong>Access switch</strong> provides Layer 2 connectivity and VLANs.</li>
+            <li><strong>Router</strong> connects the internal network to the internet (Layer 3).</li>
+            <li><strong>Wireless access point</strong> bridges wireless clients into the wired Layer 2 domain.</li>
+            <li><strong>Ethernet cables</strong> carry the physical signals between all these devices.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz" class="section">
+      <div class="section-header">
+        <h2>Check Your Understanding – Quick Quiz</h2>
+        <p>Test yourself on key Layer 1 and Layer 2 concepts. Answers are checked instantly in your browser.</p>
+      </div>
+
+      <form id="quizForm" class="quiz-form">
+        <div id="quizQuestions"></div>
+        <button type="button" id="submitQuizBtn">Submit Quiz</button>
+        <div id="quizResult" class="quiz-result"></div>
+      </form>
+    </section>
+
+    <!-- GLOSSARY SECTION -->
+    <section id="glossary" class="section section-alt">
+      <div class="section-header">
+        <h2>Glossary of Key Networking Terms</h2>
+        <p>Search or scan alphabetically organized terms to reinforce core ideas.</p>
+      </div>
+
+      <div class="glossary-controls">
+        <input
+          type="text"
+          id="glossarySearch"
+          placeholder="Search terms like MAC address, frame, VLAN..."
+        />
+      </div>
+      <dl id="glossaryList" class="glossary-list"></dl>
+    </section>
+  </main>
+
+  <!-- DEVICE DETAIL MODAL -->
+  <div id="deviceModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close-modal="true">&times;</button>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modalTitle"></h2>
+          <span id="modalLayerBadge" class="badge"></span>
+        </div>
+        <p id="modalSubtitle"></p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-main">
+          <h3>What it is</h3>
+          <p id="modalDescription"></p>
+
+          <h3>How it works</h3>
+          <p id="modalHow"></p>
+
+          <h3>Main components</h3>
+          <ul id="modalComponents"></ul>
+
+          <h3>Where it is used</h3>
+          <p id="modalUsage"></p>
+
+          <h3>Advantages</h3>
+          <ul id="modalAdvantages"></ul>
+
+          <h3>Limitations</h3>
+          <ul id="modalLimitations"></ul>
+
+          <h3>Example use case</h3>
+          <p id="modalExample"></p>
+
+          <h3>Tips for learners / interviews</h3>
+          <p id="modalTips"></p>
+        </div>
+        <aside class="modal-side">
+          <div class="modal-image-placeholder">
+            <span id="modalIcon" class="modal-icon"></span>
+            <span id="modalImageLabel" class="modal-image-label"></span>
+          </div>
+          <div id="modalMeta" class="modal-meta"></div>
+          <div id="modalRelated" class="modal-related"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-column">
+      <h3>About This Portal</h3>
+      <p>
+        This learning portal focuses on real‑world Layer 1 and Layer 2 networking devices, media, and components used in
+        labs, schools, and enterprise networks.
+      </p>
+    </div>
+    <div class="footer-column">
+      <h3>Learning Paths</h3>
+      <ul>
+        <li><a href="#layer1-devices">Physical Layer Devices</a></li>
+        <li><a href="#layer2-devices">Data Link Layer Devices</a></li>
+        <li><a href="#cisco-devices">Cisco Switching</a></li>
+        <li><a href="#cables-connectors">Cables & Connectors</a></li>
+        <li><a href="#quiz">Practice Quiz</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Notes</h3>
+      <p>
+        Vendor names and categories are used for educational explanation only and do not imply endorsement. Always consult
+        official documentation for production design.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
